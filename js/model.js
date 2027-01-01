@@ -3,6 +3,8 @@ const SAVE_KEY = 'uniklpro-v2';
 
 const freshState = () => ({
   signedIn: false,
+  signedWith: '',
+  consent: new Date(2026, 9, 19, 9, 0).getTime(),
   lock: false,
   chat: [],
   read: ['fine', 'tk-SD-1002-2'],
@@ -273,7 +275,7 @@ const openSessions = code =>
 /* Notifications are worked out from the records, so they are always up to date. */
 function alerts() {
   const out = [],
-    on = state.reminders,
+    on = state.consent ? state.reminders : {},
     { registration: reg, residential: res } = DATA.windows;
   const inv = openInvoice();
   if (on.fees && inv) {

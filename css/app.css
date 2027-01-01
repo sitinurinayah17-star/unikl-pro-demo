@@ -2086,6 +2086,215 @@ select {
   margin-bottom: -8px;
 }
 
+/* Microsoft sign-in, privacy and deletion */
+.ms {
+  margin-top: 10px;
+  text-align: left;
+}
+.ms svg {
+  width: 22px;
+  height: 22px;
+}
+.ms small {
+  display: block;
+  font-weight: 400;
+  line-height: 1.2;
+}
+button.item {
+  width: 100%;
+  text-align: left;
+}
+#sBody .item {
+  box-shadow: none;
+  border: 1px solid #8b969e;
+  margin-top: 4px;
+}
+#sheet #sBody svg {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+#sheet #sBody .arrow {
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+}
+.btn.danger:not(:disabled) {
+  background: var(--red);
+}
+.more .link + .link {
+  margin-left: 20px;
+}
+
+/* How UniKL Pro works */
+.simNote {
+  display: block;
+  padding: 8px 16px;
+}
+.node {
+  background: #fff;
+  border-radius: var(--r);
+  box-shadow: var(--lift);
+  padding: 10px 14px;
+  position: relative;
+  text-align: center;
+}
+.node small {
+  display: block;
+}
+.node.app {
+  background: var(--navy);
+  color: #fff;
+  margin-bottom: 18px;
+}
+.node.app small {
+  color: #d5e3ee;
+}
+.node.api {
+  background: var(--tint);
+}
+.node.app::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 100%;
+  width: 2px;
+  height: 18px;
+  background: #7f97a8;
+}
+.branch {
+  padding: 12px 0 0 28px;
+}
+.branch .fold {
+  position: relative;
+}
+/* The line down from the mobile API, with a turn into each service */
+.branch .fold::before,
+.branch .fold::after {
+  content: '';
+  position: absolute;
+  left: -14px;
+  background: #7f97a8;
+}
+.branch .fold::before {
+  top: -12px;
+  bottom: 0;
+  width: 2px;
+}
+.branch .fold:last-child::before {
+  bottom: auto;
+  height: 40px;
+}
+.branch .fold::after {
+  top: 27px;
+  width: 14px;
+  height: 2px;
+}
+.branch summary div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.branch .btn {
+  margin-bottom: 8px;
+}
+.api1 {
+  background: #eef3f7;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.api1 code {
+  display: block;
+  font:
+    13px/1.45 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  white-space: pre-wrap;
+}
+.api1 code:not(:last-child) {
+  margin-bottom: 6px;
+}
+.pad > .seg {
+  margin: 0 0 14px;
+}
+.pad > .seg button {
+  font-size: 14px;
+  padding: 0 4px;
+}
+.busyText {
+  min-height: 70px;
+}
+.copies li {
+  display: grid;
+  grid-template-columns: 88px 1fr 58px;
+  align-items: center;
+  gap: 8px;
+}
+.copies small {
+  text-align: right;
+}
+.copies span {
+  display: flex;
+  gap: 3px;
+}
+.copies i {
+  width: 12px;
+  height: 20px;
+  border-radius: 3px;
+  background: var(--navy);
+}
+.copies .extra {
+  background: #5d9fca;
+}
+.pipe li {
+  position: relative;
+  padding: 0 0 18px 38px;
+}
+.pipe b,
+.pipe small {
+  display: block;
+}
+.pipe li::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 3px;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid #a9b6c0;
+  background: #fff;
+}
+.pipe li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 20px;
+  bottom: -4px;
+  width: 2px;
+  background: #a9b6c0;
+}
+.pipe .done::before {
+  background: var(--btn);
+  border-color: var(--btn);
+}
+.pipe .done::after {
+  background: var(--btn) !important;
+}
+.pipe .now::before {
+  border-color: var(--btn);
+}
+.pipe .failed::before {
+  background: var(--red);
+  border-color: var(--red);
+}
+.pipe .failed small {
+  color: var(--red);
+}
+
 /* Mouse and trackpad */
 .btn,
 .wide,

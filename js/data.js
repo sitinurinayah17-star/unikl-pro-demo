@@ -512,8 +512,15 @@ const DATA = {
       'Sign-in',
       'account',
       'Two login methods, and students report being logged out.',
-      'Face ID or a passkey signs the student in, and the session stays open.',
+      'One Microsoft sign-in (simulated here), or Face ID. The session stays open until the student logs out.',
       'P6'
+    ],
+    [
+      'Services and updates',
+      'system',
+      'One tightly coupled system, with slow responses and slow releases.',
+      'Five separate services that grow at busy times, and one release for Android and iOS.',
+      'P2, P7'
     ]
   ]
 };

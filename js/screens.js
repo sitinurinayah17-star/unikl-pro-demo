@@ -110,7 +110,7 @@ const SCREENS = {
       <a class="ask" href="#chat">${icon('i-chat')}<span><b>Ask Terra</b>Attendance, fees, classes and more</span></a>
       ${n ? `<a class="attention" href="#alerts">${plural(n, 'thing')} ${n === 1 ? 'needs' : 'need'} your attention${icon('i-right', 'arrow')}</a>` : ''}
       <div class="tiles">${tiles.map(t => `<a href="#${t[2]}">${icon(t[1])}${t[0]}</a>`).join('')}</div>
-      <p class="more">${go('changes', 'What’s new', 'link')}</p>`
+      <p class="more">${go('changes', 'What’s new', 'link')}${go('system', 'How it works', 'link')}</p>`
     };
   },
 
@@ -624,10 +624,12 @@ const SCREENS = {
       html: `<div class="pad">${list.length ? '<p class="note">Swipe a notification sideways to clear it.</p>' : notice('No notifications', 'New reminders will appear here.')}
       ${fresh.length ? `<h2>New</h2>${fresh.map(row).join('')}` : ''}
       ${old.length ? `<div class="group"><h2>Older</h2><button data-act="clearOld" aria-label="Delete all older notifications">${icon('i-x')}</button></div>${old.map(row).join('')}` : ''}
-      <h2>Reminders</h2>${Object.keys(names)
+      <h2>Reminders</h2>${state.consent ? '' : `<p class="warn">Reminders are off because you have not agreed to the privacy notice. ${go('privacy', 'Open Privacy and Consent', 'link')}</p>`}${Object.keys(
+        names
+      )
         .map(
           k =>
-            `<label class="switch"><span>${names[k]}</span><input type="checkbox" role="switch" data-change="reminder" data-id="${k}" id="r-${k}" ${state.reminders[k] ? 'checked' : ''}></label>`
+            `<label class="switch"><span>${names[k]}</span><input type="checkbox" role="switch" data-change="reminder" data-id="${k}" id="r-${k}" ${state.reminders[k] && state.consent ? 'checked' : ''} ${state.consent ? '' : 'disabled'}></label>`
         )
         .join('')}</div>`,
       init: () => {
@@ -647,9 +649,10 @@ const SCREENS = {
         ['Email', '', DATA.student.email],
         ['Phone', '', DATA.student.phone]
       ])}
-      <h2>Sign-in</h2><p>${has ? 'This device has a passkey, so you can sign in with Face ID.' : 'No passkey on this device yet. One is created the first time you use Face ID, if the browser allows it.'}</p>${has ? '<button class="btn ghost" data-act="dropPasskey">Forget this passkey</button>' : ''}
+      <h2>Sign-in</h2>${state.signedWith ? `<p>You signed in with ${esc(state.signedWith)}.</p>` : ''}<p>${has ? 'This device has a passkey, so you can sign in with Face ID.' : 'No passkey on this device yet. One is created the first time you use Face ID, if the browser allows it.'}</p>${has ? '<button class="btn ghost" data-act="dropPasskey">Forget this passkey</button>' : ''}
       <label class="switch"><span>Lock when I close the app<small>Asks for Face ID each time you open it</small></span><input type="checkbox" role="switch" id="lock" data-change="lock" ${state.lock ? 'checked' : ''}></label>
-      <h2>Your data</h2><p>Tickets, applications and chats in this prototype stay in this browser only.</p><button class="btn ghost" data-act="reset">Reset the prototype</button><button class="btn" data-act="logout">Log out</button></div>`
+      <h2>Your data</h2>${menu('privacy', 't-shield', 'Privacy and Consent', state.consent ? 'You agreed on ' + shortDate(new Date(state.consent)) : 'Not agreed yet')}<button class="item" data-act="exportData">${icon('t-save')}<span>Download My Data</span>${icon('i-down', 'arrow')}</button>${menu('delete-data', 't-bin', 'Delete My Data')}<p class="note">Tickets, applications and chats in this prototype stay in this browser only.</p>
+      <h2>About</h2>${menu('system', 't-pc', 'How UniKL Pro works')}<button class="btn ghost" data-act="reset">Reset the prototype</button><button class="btn" data-act="logout">Log out</button></div>`
     };
   },
   changes() {

@@ -17,7 +17,9 @@ Serve the folder and open it, for example `python3 -m http.server`, then go to `
 | `js/terra.js` | Ask Terra: finds the topic, reads the record, drafts tickets |
 | `js/documents.js` | Phone view, A4 page and PDF of each document |
 | `js/scan.js` | Lecturer QR code and camera scan |
-| `js/auth.js` | Passkey sign-in |
+| `js/system.js` | How UniKL Pro works: services, busy times and updates, all simulated |
+| `js/privacy.js` | Privacy notice, consent, data download and deletion |
+| `js/auth.js` | Passkey sign-in and the simulated Microsoft sign-in |
 | `js/app.js` | Navigation, forms and buttons |
 
 ## Showing the QR scan

@@ -700,12 +700,13 @@ const framed = () => {
     return true;
   }
 };
-function savePdf(d) {
-  if (framed()) return toast('PDF download works on the website version.');
+const savePdf = d => saveFile(d.title.replace(/ /g, '-') + '.pdf', docPdf(d), 'application/pdf');
+function saveFile(name, content, type) {
+  if (framed()) return toast('Downloads work on the website version.');
   const a = document.createElement('a'),
-    url = URL.createObjectURL(new Blob([docPdf(d)], { type: 'application/pdf' }));
+    url = URL.createObjectURL(new Blob([content], { type }));
   a.href = url;
-  a.download = d.title.replace(/ /g, '-') + '.pdf';
+  a.download = name;
   document.body.append(a);
   a.click();
   a.remove();

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#08385e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308385e'/%3E%3Ccircle cx='16' cy='11.500' r='5' fill='%23fff'/%3E%3Cpath d='M6 26c0-11 20-11 20 0z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/app.css?v=20">
+<link rel="stylesheet" href="css/app.css?v=21">
 </head><body>
 <svg hidden xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="i-face" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M8 9v1.6M16 9v1.6M12.3 9v4h-1M8.5 15.8c2 1.7 5 1.7 7 0"/></symbol>
@@ -48,6 +48,10 @@
 <symbol id="t-pdf" viewBox="0 0 64 64"><path d="M14 4h24l14 14v42H14z" fill="#2f7089"/><path d="M38 4v14h14z" fill="#9cc4d3"/><path d="M6 32h46v18H6z" fill="#fff" stroke="#2f7089" stroke-width="3"/><path d="M13 46V36h4a3 3 0 0 1 0 6h-4M25 36h3a5 5 0 0 1 0 10h-3zM38 46V36h7M38 41h5" fill="none" stroke="#2f7089" stroke-width="2.600"/></symbol>
 <symbol id="t-none" viewBox="0 0 64 64"><circle cx="27" cy="27" r="17" fill="#eaf4fa" stroke="#5ab4e0" stroke-width="6"/><path d="m40 40 17 17" stroke="#5ab4e0" stroke-width="8" stroke-linecap="round"/><path d="M20 23h3M31 23h3M20 34c4-4 10-4 14 0" stroke="#264d68" stroke-width="2.600" stroke-linecap="round" fill="none"/></symbol>
 <symbol id="i-pcam" viewBox="0 0 30 30"><circle cx="15" cy="15" r="15" fill="#0a4be0"/><path fill="#fff" fill-rule="evenodd" d="m11 9 1.500-2h5L19 9h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1zm4 2.500a3.700 3.700 0 1 0 0 7.400 3.700 3.700 0 0 0 0-7.400z"/></symbol>
+<symbol id="i-ms" viewBox="0 0 23 23"><path d="M1 1h10v10H1z" fill="#f25022"/><path d="M12 1h10v10H12z" fill="#7fba00"/><path d="M1 12h10v10H1z" fill="#00a4ef"/><path d="M12 12h10v10H12z" fill="#ffb900"/></symbol>
+<symbol id="t-shield" viewBox="0 0 64 64"><path d="M32 4 56 12v18c0 15-10 25-24 30C18 55 8 45 8 30V12z" fill="#2f7fa8"/><path d="M32 4v56C18 55 8 45 8 30V12z" fill="#45a9dd"/><path d="m21 32 8 8 15-17" fill="none" stroke="#fff" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-save" viewBox="0 0 64 64"><path d="M6 38h12l4 8h20l4-8h12v20H6z" fill="#1b3f66"/><path d="M26 6h12v20h11L32 44 15 26h11z" fill="#e8751a"/></symbol>
+<symbol id="t-bin" viewBox="0 0 64 64"><path d="M13 20h38l-4 40H17z" fill="#ef6b6b"/><path d="M8 12h48v8H8zM24 5h16v7H24z" fill="#cf4c50"/><path d="M25 28v24M39 28v24" stroke="#fff" stroke-width="4" stroke-linecap="round"/></symbol>
 </defs></svg>
 
 <div class="phone">
@@ -64,6 +68,7 @@
   <div class="field"><label for="user">Sample account</label><input id="user" value="demo.student" readonly></div>
   <p class="hint">No password needed in this demo.</p>
   <button class="wide face" id="faceBtn"><svg aria-hidden="true"><use href="#i-face"/></svg>Sign in with Face ID</button>
+  <button class="wide login ms" id="msBtn"><svg aria-hidden="true"><use href="#i-ms"/></svg><span>Sign in with Microsoft<small>Simulated in this prototype</small></span></button>
   <div class="or">or</div>
   <button class="wide login" id="demoBtn">Login with sample account</button>
   <p id="loginMsg" role="status"></p>
@@ -86,18 +91,20 @@
 
 <div class="hbar" aria-hidden="true"></div>
 <div id="toast" role="status" hidden></div>
-<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden><div><svg id="sIcon" aria-hidden="true"><use/></svg><h2 id="sTitle"></h2><p id="sText" role="status"></p><button class="btn" id="sClose">OK</button></div></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden><div><svg id="sIcon" aria-hidden="true"><use/></svg><h2 id="sTitle"></h2><p id="sText" role="status"></p><div id="sBody"></div><button class="btn" id="sClose">OK</button></div></div>
 </div>
 
 <script src="js/vendor/jsQR.js"></script>
 <script src="js/vendor/qrcode.js"></script>
-<script src="js/data.js?v=20"></script>
-<script src="js/faq.js?v=20"></script>
-<script src="js/model.js?v=20"></script>
-<script src="js/documents.js?v=20"></script>
-<script src="js/terra.js?v=20"></script>
-<script src="js/screens.js?v=20"></script>
-<script src="js/scan.js?v=20"></script>
-<script src="js/auth.js?v=20"></script>
-<script src="js/app.js?v=20"></script>
+<script src="js/data.js?v=21"></script>
+<script src="js/faq.js?v=21"></script>
+<script src="js/model.js?v=21"></script>
+<script src="js/documents.js?v=21"></script>
+<script src="js/terra.js?v=21"></script>
+<script src="js/screens.js?v=21"></script>
+<script src="js/system.js?v=21"></script>
+<script src="js/privacy.js?v=21"></script>
+<script src="js/scan.js?v=21"></script>
+<script src="js/auth.js?v=21"></script>
+<script src="js/app.js?v=21"></script>
 </body></html>

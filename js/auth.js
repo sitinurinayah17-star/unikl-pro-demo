@@ -1,4 +1,4 @@
-/* Passkey sign-in. The first use creates a passkey on this device, later uses ask for it.
+/* Sign-in with a passkey, or a simulated Microsoft account. Passkeys: The first use creates a passkey on this device, later uses ask for it.
    There is no server here, so the result is not verified beyond the device check. */
 const PASSKEY = 'uniklpro-demo-passkey';
 const savedPasskey = () => {
@@ -74,5 +74,28 @@ async function faceLogin() {
   await wait(800);
   msg.textContent = '';
   button.disabled = false;
-  signIn();
+  signIn('Face ID');
+}
+/* Microsoft single sign-on, simulated. Nothing is sent to Microsoft and no password is asked for. */
+function microsoftLogin() {
+  sheet(
+    'i-ms',
+    'Microsoft sign-in (simulated)',
+    'The full app would open Microsoft’s own sign-in page here. This prototype never contacts Microsoft.',
+    null,
+    true
+  );
+  $('sBody').innerHTML =
+    `<button class="item" id="msGo">${icon('i-me')}<span><b>${esc(DATA.student.name)}</b><small>${esc(DATA.student.email)}</small></span>${icon('i-right', 'arrow')}</button><button class="link" id="msNo">Cancel</button>`;
+  $('msGo').focus({ preventScroll: true });
+  $('msNo').onclick = closeSheet;
+  $('msGo').onclick = async () => {
+    for (const step of ['Checking the account…', 'Checking this device…', 'Opening your own records only…']) {
+      sheet('i-ms', 'Microsoft sign-in (simulated)', step, null, true);
+      await wait(800);
+    }
+    sheet('i-ok', 'Signed in', 'Welcome, ' + DATA.student.name, null, true);
+    await wait(800);
+    signIn('Microsoft (simulated)');
+  };
 }

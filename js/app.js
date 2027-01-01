@@ -37,6 +37,7 @@ function sheet(ico, title, text, after = null, locked = false) {
   $('sIcon').classList.remove('scan');
   $('sTitle').textContent = title;
   $('sText').textContent = text;
+  $('sBody').replaceChildren();
   afterSheet = after;
   $('sClose').hidden = locked;
   $('sheet').hidden = false;
@@ -77,6 +78,7 @@ function render() {
   if (!same && Date.now() - toastAt > 300) $('toast').hidden = true;
   if (!same) {
     stopCamera();
+    stopRelease();
     clearInterval(classTimer);
     image = null;
     newAlerts = null;
@@ -130,8 +132,9 @@ const visit = route => {
   if (location.hash === '#' + route) render();
   else location.hash = route;
 };
-function signIn() {
+function signIn(how) {
   state.signedIn = true;
+  state.signedWith = how;
   preview = '';
   save();
   $('sheet').hidden = true;
@@ -255,7 +258,7 @@ function ask(text) {
   drawChat();
   setTimeout(() => {
     busy = false;
-    state.chat.push({ bot: 1, ...terraReply(text) });
+    state.chat.push({ bot: 1, ...(state.consent ? terraReply : terraWithoutConsent)(text) });
     state.chat = state.chat.slice(-60);
     save();
     drawChat();
@@ -490,8 +493,17 @@ const ACTIONS = {
     render();
     toast('Passkey forgotten here. You can also delete it in your phone’s password settings.');
   },
+  toggleService,
+  pickLoad,
+  runRelease,
+  noticeLang: id => {
+    noticeLang = id;
+    render();
+  },
+  consent: toggleConsent,
+  exportData,
   reset: () => {
-    state = { ...freshState(), signedIn: true };
+    state = { ...freshState(), signedIn: true, signedWith: state.signedWith };
     expected = {};
     preview = '';
     faqText = '';
@@ -501,6 +513,7 @@ const ACTIONS = {
   },
   logout: () => {
     state.signedIn = false;
+    state.signedWith = '';
     preview = '';
     afterSignIn = 'home';
     save();
@@ -523,6 +536,9 @@ const CHANGES = {
   leaveCourse: v => visit('leave-' + v),
   paid: (_, el) => {
     $('semGo').disabled = !el.checked;
+  },
+  sure: (_, el) => {
+    $('delGo').disabled = !el.checked;
   },
   pickSubject: v => {
     adding = v ? { code: v, lec: '', lab: '' } : null;
@@ -576,6 +592,7 @@ const FORMS = {
     render();
     toast(`${name} is waiting for approval`);
   },
+  deleteData,
   sem: () => {
     state.semesterReg = Date.now();
     save();
@@ -633,7 +650,8 @@ document.addEventListener('submit', e => {
   FORMS[e.target.dataset.form]?.(e.target);
 });
 $('faceBtn').onclick = faceLogin;
-$('demoBtn').onclick = signIn;
+$('msBtn').onclick = microsoftLogin;
+$('demoBtn').onclick = () => signIn('Sample account');
 $('sClose').onclick = closeSheet;
 $('shade').onclick = () => openDesk(false);
 /* A mouse wheel scrolls up and down, so turn it sideways over the row of suggested questions */
@@ -661,7 +679,7 @@ $('deskMenu').innerHTML = [
 window.addEventListener('hashchange', render);
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  if (!$('sheet').hidden && !$('sClose').hidden) closeSheet();
+  if (!$('sheet').hidden && (!$('sClose').hidden || $('msNo'))) closeSheet();
   else if (!$('deskMenu').hidden) {
     openDesk(false);
     $('deskBtn').focus();
