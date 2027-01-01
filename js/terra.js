@@ -128,12 +128,15 @@ function terraReply(text) {
         html:
           windowText('registration', reg, `Course registration for ${reg.name}`) +
           (() => {
-            const ok = state.subjects.filter(isRegistered),
-              wait = state.subjects.filter(isPending).length;
+            const chosen = registrationStarted() ? state.subjects : [],
+              ok = chosen.filter(isRegistered),
+              wait = chosen.filter(isPending).length;
             return (
               (ok.length ? asP(`You have registered ${plural(ok.length, 'subject')}, ${creditTotal(ok)} credit hours in total.`) : '') +
               (wait ? asP(`${plural(wait, 'request')} ${wait === 1 ? 'is' : 'are'} waiting for approval.`) : '') +
-              (!state.semesterReg ? asP('You need to confirm your semester registration before you can add subjects.') : '')
+              (!(registrationStarted() && state.semesterReg)
+                ? asP('You need to confirm your semester registration before you can add subjects.')
+                : '')
             );
           })(),
         links: [['Open Course Registration', 'course-reg']]

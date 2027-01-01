@@ -132,6 +132,7 @@ const visit = route => {
 };
 function signIn() {
   state.signedIn = true;
+  preview = '';
   save();
   $('sheet').hidden = true;
   const r = afterSignIn;
@@ -500,6 +501,7 @@ const ACTIONS = {
   },
   logout: () => {
     state.signedIn = false;
+    preview = '';
     afterSignIn = 'home';
     save();
     visit('login');

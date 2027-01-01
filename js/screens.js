@@ -127,7 +127,7 @@ const SCREENS = {
         ]) +
         `<div class="pad">
       ${menu('courses', 't-books', 'My Courses')}${menu('results', 't-grade', 'My Results')}${menu('timetable', 't-cal', 'My Timetable')}${menu('calendar', 't-cal', 'Academic Calendar')}
-      ${menu('sem-reg', 't-reg', 'Semester Registration', state.semesterReg ? `Registered for ${DATA.windows.registration.name}` : regNote())}${menu('attendance', 't-qr', 'Attendance')}${menu('course-reg', 't-reg', 'Course Registration', windowStatus('registration') === 'open' && !state.semesterReg ? 'Locked until you register for the semester' : regNote())}${menu('cgpa', 't-calc', 'CGPA Calculator')}</div>`
+      ${menu('sem-reg', 't-reg', 'Semester Registration', registrationStarted() && state.semesterReg ? `Registered for ${DATA.windows.registration.name}` : regNote())}${menu('attendance', 't-qr', 'Attendance')}${menu('course-reg', 't-reg', 'Course Registration', windowStatus('registration') === 'open' && !state.semesterReg ? 'Locked until you register for the semester' : regNote())}${menu('cgpa', 't-calc', 'CGPA Calculator')}</div>`
     };
   },
   courses() {
@@ -216,7 +216,7 @@ const SCREENS = {
     const w = DATA.windows.registration,
       title = 'Semester Registration',
       up = 'academic';
-    if (state.semesterReg)
+    if (registrationStarted() && state.semesterReg)
       return {
         title,
         up,
@@ -244,7 +244,7 @@ const SCREENS = {
       title = 'Course Registration',
       up = 'academic',
       open = windowStatus('registration') === 'open';
-    if (!open && !state.subjects.length) return { title, up, html: closedWindow('registration', title) };
+    if (!registrationStarted() || (!open && !state.subjects.length)) return { title, up, html: closedWindow('registration', title) };
     if (open && !state.semesterReg)
       return {
         title,

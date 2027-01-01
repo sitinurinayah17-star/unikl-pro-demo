@@ -124,6 +124,9 @@ function windowStatus(key) {
   return t < w.open ? 'before' : t > w.close ? 'after' : 'open';
 }
 
+/* Until registration opens, saved choices stay hidden, so the app always starts with it closed. */
+const registrationStarted = () => windowStatus('registration') !== 'before';
+
 /* Online classes appear in the timetable as "A Online(03) - SE", where 03 is the end of the subject code. */
 const onlineName = code => `A Online(${code.slice(-2)}) - SE`;
 for (const s of Object.values(DATA.timetable).flat()) if (s.room === 'Online') s.room = onlineName(s.code);
@@ -164,7 +167,9 @@ const nextSlots = () =>
     })
     .sort((a, b) => a.day - b.day || (a.from < b.from ? -1 : 1));
 const timetables = () =>
-  state.subjects.some(isRegistered) ? { [DATA.windows.registration.name]: nextSlots(), ...DATA.timetable } : DATA.timetable;
+  registrationStarted() && state.subjects.some(isRegistered)
+    ? { [DATA.windows.registration.name]: nextSlots(), ...DATA.timetable }
+    : DATA.timetable;
 
 /* Attendance */
 const course = code => DATA.courses.find(c => c.code === code);
